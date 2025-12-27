@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Day Calculator</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            min-height: 100vh;
+            margin: 0;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .calculator-card {
+            background: #ffffff;
+            width: 100%;
+            max-width: 420px;
+            padding: 30px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+        }
+
+        .calculator-card h2 {
+            text-align: center;
+            color: #1d2671;
+            margin-bottom: 10px;
+        }
+
+        .calculator-card p {
+            text-align: center;
+            color: #666;
+            margin-bottom: 25px;
+            font-size: 14px;
+        }
+
+        form label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        form input {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+            margin-bottom: 20px;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        form input:focus {
+            border-color: #1d2671;
+            box-shadow: 0 0 0 2px rgba(29, 38, 113, 0.15);
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            background: linear-gradient(135deg, #1d2671, #c33764);
+            border: none;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+        }
+
+        .result {
+            margin-top: 20px;
+            padding: 14px;
+            background: #f3f5ff;
+            border-left: 4px solid #1d2671;
+            border-radius: 6px;
+            font-weight: 600;
+            color: #1d2671;
+            display: none;
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="calculator-card">
+    <h2>Day Calculator</h2>
+
+    <form id="dayForm">
+        <label for="startDay">Enter Day</label>
+        <input type="text" id="startDay" placeholder="Example: Sunday" required>
+
+        <label for="addDays">Enter How Many Days</label>
+        <input type="number" id="addDays" placeholder="Example: 5" min="0" required>
+
+        <button type="submit">Calculate Day</button>
+    </form>
+
+    <div class="result" id="resultBox"></div>
+</div>
+
+<script>
+    const days = ["monday", "tuesday", "wednesday", "thursday", "friday", "saturday", "sunday"];
+
+    document.getElementById("dayForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const inputDay = document.getElementById("startDay").value.trim().toLowerCase();
+        const addDays = parseInt(document.getElementById("addDays").value);
+
+        const startIndex = days.indexOf(inputDay);
+
+        if (startIndex === -1) {
+            alert("Please enter a valid day name (e.g., Monday)");
+            return;
+        }
+
+        const resultIndex = (startIndex + addDays) % 7;
+        const resultDay = days[resultIndex];
+
+        const formattedDay = resultDay.charAt(0).toUpperCase() + resultDay.slice(1);
+
+        const resultBox = document.getElementById("resultBox");
+        resultBox.innerHTML = `Resulting Day: <strong>${formattedDay}</strong>`;
+        resultBox.style.display = "block";
+    });
+</script>
+
+</body>
+</html>
